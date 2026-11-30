@@ -56,7 +56,6 @@ class Tree(BaseEstimator):
                     or np.all(values == values[0])):
                 return node_id
 
-            # Для one-hot целей уменьшение SSE равно уменьшению взвешенной примеси Джини.
             centered = values - node.value
             total = centered.sum(axis=0)
             best_gain = -np.inf
