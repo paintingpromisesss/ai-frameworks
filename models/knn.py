@@ -1,3 +1,5 @@
+from numbers import Integral, Real
+
 import numpy as np
 from sklearn.base import BaseEstimator
 
@@ -14,10 +16,13 @@ class KNN(BaseEstimator):
             raise ValueError(f'Unknown task: {self.task}')
         if self.weights not in ('uniform', 'distance'):
             raise ValueError(f'Unknown weights: {self.weights}')
+        if isinstance(self.p, bool) or not isinstance(self.p, Real) or not self.p >= 1:
+            raise ValueError('p must be a real number >= 1')
         self.x_ = np.asarray(x, dtype=float)
         self.y_ = np.asarray(y)
-        if not 1 <= self.n_neighbors <= len(self.x_):
-            raise ValueError('n_neighbors must be between 1 and the training size')
+        k = self.n_neighbors
+        if isinstance(k, bool) or not isinstance(k, Integral) or not 1 <= k <= len(self.x_):
+            raise ValueError('n_neighbors must be an integer between 1 and the training size')
         if self.task == 'classification':
             self.classes_, self.y_ = np.unique(y, return_inverse=True)
         return self
@@ -25,7 +30,11 @@ class KNN(BaseEstimator):
     def predict(self, x):
         predictions = []
         for row in np.asarray(x, dtype=float):
-            distance = (np.abs(self.x_ - row) ** self.p).sum(axis=1) ** (1 / self.p)
+            delta = np.abs(self.x_ - row)
+            if self.p == np.inf:
+                distance = delta.max(axis=1)
+            else:
+                distance = (delta ** self.p).sum(axis=1) ** (1 / self.p)
             neighbors = np.argsort(distance, kind='stable')[:self.n_neighbors]
             d = distance[neighbors]
             values = self.y_[neighbors]
