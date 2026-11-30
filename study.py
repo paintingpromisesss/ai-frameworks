@@ -38,7 +38,6 @@ def engineer(x, task):
         shares = spending.div(total, axis=0).add_suffix('_share')
         return pd.concat([np.log1p(spending), shares, pd.DataFrame(regions, index=x.index)], axis=1)
 
-    # Степени двойки и кратности плиток задают разные масштабы работы ядра.
     result = np.log2(x.assign(STRM=x.STRM + 1, STRN=x.STRN + 1, SA=x.SA + 1, SB=x.SB + 1))
     return result.assign(rows_per_thread=result.MWG - result.MDIMC,
                          cols_per_thread=result.NWG - result.NDIMC,
