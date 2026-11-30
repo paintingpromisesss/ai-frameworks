@@ -10,6 +10,10 @@ class KNN(BaseEstimator):
         self.p = p
 
     def fit(self, x, y):
+        if self.task not in ('classification', 'regression'):
+            raise ValueError(f'Unknown task: {self.task}')
+        if self.weights not in ('uniform', 'distance'):
+            raise ValueError(f'Unknown weights: {self.weights}')
         self.x_ = np.asarray(x, dtype=float)
         self.y_ = np.asarray(y)
         if not 1 <= self.n_neighbors <= len(self.x_):
