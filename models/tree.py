@@ -71,7 +71,9 @@ class Tree(BaseEstimator):
                         best_gain = gains[winner]
                         cut = cuts[winner]
                         node.feature = feature
-                        node.threshold = v[cut - 1] + (v[cut] - v[cut - 1]) / 2
+                        lower, upper = v[cut - 1], v[cut]
+                        midpoint = lower / 2 + upper / 2
+                        node.threshold = midpoint if lower <= midpoint < upper else lower
                         ordered_rows = rows[order]
                         best_split = ordered_rows[:cut], ordered_rows[cut:]
                 if checked >= budget and node.feature >= 0:
