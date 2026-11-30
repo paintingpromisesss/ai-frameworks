@@ -1,7 +1,7 @@
 # Данные
 
 - [`wholesale.csv`](wholesale.csv): [Wholesale Customers](https://archive.ics.uci.edu/dataset/292/wholesale+customers), UCI (CC BY 4.0). Используется исходный `data.csv` из UCI, 440 покупателей. Цель `Channel`: 1 = Horeca (отели, рестораны, кафе), 2 = Retail. `Region` и шесть годовых категорий расходов доступны как признаки.
-- [`sgemm.csv`](sgemm.csv): [SGEMM GPU kernel performance](https://archive.ics.uci.edu/dataset/440/sgemm+gpu+kernel+performance), Enrique G. Paredes и Rafael Ballester-Ripoll, UCI (CC BY 4.0). Используется случайная подвыборка из 3 000 из 241 600 уникальных конфигураций, чтобы запустить перебор и самописные ансамбли на CPU. Цель в ноутбуках: среднее время четырёх прогонов, мс. Четыре замера не входят в признаки; одна конфигурация целиком попадает в одну часть разбиения. Связанная работа: [Sobol Tensor Trains for Global Sensitivity Analysis](https://arxiv.org/abs/1712.00233).
+- [`sgemm.csv`](sgemm.csv): [SGEMM GPU kernel performance](https://archive.ics.uci.edu/dataset/440/sgemm+gpu+kernel+performance), Enrique G. Paredes и Rafael Ballester-Ripoll, UCI (CC BY 4.0). Из 241 600 уникальных конфигураций случайно отобрал 3 000, чтобы провести эксперименты на CPU. Для каждой конфигурации цель равна среднему времени четырёх прогонов в миллисекундах. Отдельные замеры не входят в признаки. Разбиение на обучение и тест делаю по конфигурациям, а не по замерам. Связанная работа: [Sobol Tensor Trains for Global Sensitivity Analysis](https://arxiv.org/abs/1712.00233).
 
 Чтобы восстановить подвыборку, распакуйте `sgemm_product.csv` из [архива UCI](https://archive.ics.uci.edu/static/public/440/sgemm+gpu+kernel+performance.zip) и выполните в pandas:
 
