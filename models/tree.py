@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from numbers import Integral, Real
 
 import numpy as np
 from sklearn.base import BaseEstimator
@@ -34,10 +35,15 @@ class Tree(BaseEstimator):
 
         columns = np.arange(x.shape[1])
         budget = len(columns)
-        if self.max_features == 'sqrt':
+        limit = self.max_features
+        if isinstance(limit, str) and limit == 'sqrt':
             budget = max(1, int(np.sqrt(budget)))
-        elif isinstance(self.max_features, float):
-            budget = max(1, int(budget * self.max_features))
+        elif isinstance(limit, Integral) and not isinstance(limit, bool) and limit >= 1:
+            budget = min(budget, limit)
+        elif isinstance(limit, Real) and not isinstance(limit, Integral) and 0 < limit <= 1:
+            budget = max(1, int(budget * limit))
+        elif limit is not None:
+            raise ValueError("max_features must be None, 'sqrt', a positive integer or a fraction in (0, 1]")
         rng = np.random.default_rng(self.random_state)
         leaf = self.min_samples_leaf
 
